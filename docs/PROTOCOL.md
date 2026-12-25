@@ -26,9 +26,9 @@ This integration also writes a bare `-|` before each command, as ha-scentiment-b
 | --- | --- | --- |
 | `TURN_ON` | `{"on":0}` or `{"on":1}` | Yes |
 | `SET_LEVEL` | `{"intensity":1}` to `3` | Yes |
-| `SET_RGB_LED` | `{"on":0}` or `{"on":1}` | |
-| `SET_RGB_LEVEL` | `{"red":0-255,"green":0-255,"blue":0-255}` | |
-| `SECRET_COMMAND` | `{"command":"restart"}` | |
+| `SET_RGB_LED` | `{"on":0}` or `{"on":1}` | No answer on a Pro 2 |
+| `SET_RGB_LEVEL` | `{"red":0-255,"green":0-255,"blue":0-255}` | No answer on a Pro 2 |
+| `SECRET_COMMAND` | `{"command":"restart"}` | Yes. It restarts without acknowledging the write |
 | `SYNC_TIME` | `{"serverTime":<unix seconds>}` | |
 | `PING` | none | |
 
@@ -52,7 +52,7 @@ Full status, as JSON:
 | 8 | Fan speed | |
 | 9 | Level | 1–3. **Seen** |
 | 10 | Working hours | |
-| 11 | Pump | |
+| 11 | Pump | On a Pro 2 it goes on and off while the diffuser is on |
 | 12 | Light switch | |
 | 13 | Restore factory | |
 

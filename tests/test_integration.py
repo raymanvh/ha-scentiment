@@ -76,6 +76,13 @@ async def test_restart_button(hass, entry, diffuser) -> None:
     ]
 
 
+async def test_restart_without_an_answer_is_not_an_error(hass, entry, diffuser) -> None:
+    diffuser.write_error = BleakError("gone")
+    await hass.services.async_call(
+        "button", "press", {"entity_id": "button.scentiment_diffuser_restart"}, blocking=True
+    )
+
+
 async def test_failed_command_is_reported(hass, entry, diffuser) -> None:
     diffuser.write_error = BleakError("gone")
     with pytest.raises(HomeAssistantError):

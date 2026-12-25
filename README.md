@@ -18,7 +18,7 @@ Unofficial Home Assistant integration for [Scentiment](https://scentiment.com) d
 | **Oil level** | Empty, Low, Medium or High, the same four steps as the app. |
 | **Pump** | On while the diffuser says its pump is running. |
 | **Light (experimental)** | On/off, colour and brightness, for models with a colour light. It does nothing on a model without one. |
-| **Restart** | Restarts the diffuser. |
+| **Restart** | Restarts the diffuser. It disconnects and is back within about half a minute. |
 | **Wi-Fi** (diagnostic) | Whether the diffuser itself is on Wi-Fi. Checked every 5 minutes. |
 | **Charging** (diagnostic) | On while the battery charges. Off when it's full. |
 | **Battery** (diagnostic, disabled by default) | Battery level, for models with a battery. |
@@ -35,7 +35,7 @@ Unofficial Home Assistant integration for [Scentiment](https://scentiment.com) d
 
 | Model | Status |
 | --- | --- |
-| **Pro 2** (firmware 2.30) | The model this is built for |
+| **Pro 2** (firmware 2.30) | Tested: on/off, all levels, restart, oil level when empty. It ignored the light commands. |
 | Air 2, Mini 2, Plug-In and others | Untested. The official app uses the same commands for them. |
 
 The oil level is only shown in the app for the Pro, Air and Plug-In. The Plug-In only reports empty or filled, so there **Low** means it has oil.

@@ -146,3 +146,12 @@ class ScentimentCoordinator(DataUpdateCoordinator[protocol.DiffuserState]):
                 await asyncio.sleep(POWER_ON_SECONDS)
         if level is not None:
             await self.async_send(protocol.set_level(level))
+
+    async def async_restart(self) -> None:
+        """Restart the diffuser. It goes down without acknowledging, so that error is expected."""
+        try:
+            await self.async_send(protocol.restart())
+        except HomeAssistantError as err:
+            if err.translation_key == "not_connected":
+                raise
+            _LOGGER.debug("%s: restarting (%s)", self.address, err)

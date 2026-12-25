@@ -7,7 +7,6 @@ from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
-from . import protocol
 from .coordinator import ScentimentConfigEntry, ScentimentCoordinator
 from .entity import ScentimentEntity
 
@@ -31,4 +30,4 @@ class ScentimentRestartButton(ScentimentEntity, ButtonEntity):
         super().__init__(coordinator, "restart")
 
     async def async_press(self) -> None:
-        await self.coordinator.async_send(protocol.restart())
+        await self.coordinator.async_restart()
