@@ -1,0 +1,31 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "pump": {
+        "default": "mdi:pump-off",
+        "state": {
+          "on": "mdi:pump"
+        }
+      },
+      "light_switch": {
+        "default": "mdi:lightbulb-outline"
+      }
+    },
+    "fan": {
+      "fan": {
+        "default": "mdi:scent"
+      }
+    },
+    "sensor": {
+      "oil_level": {
+        "default": "mdi:oil-level"
+      },
+      "fan_speed": {
+        "default": "mdi:fan"
+      },
+      "working_hours": {
+        "default": "mdi:timer-outline"
+      }
+    }
+  }
+}

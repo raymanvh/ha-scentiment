@@ -1,0 +1,36 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing release tag to build and attach scentiment.zip to (e.g. v0.1.0)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      # HACS downloads this file (hacs.json: zip_release), so each install
+      # counts toward the repository's GitHub download total.
+      - name: Build scentiment.zip
+        run: |
+          cd custom_components/scentiment
+          find . -name '__pycache__' -prune -exec rm -rf {} +
+          zip -r "$GITHUB_WORKSPACE/scentiment.zip" .
+
+      - name: Attach to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" scentiment.zip --clobber --repo "$GITHUB_REPOSITORY"

@@ -1,0 +1,69 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "confirm": {
+        "title": "Add diffuser",
+        "description": "Add {name}? Home Assistant will stay connected to it, so the Scentiment app can't connect over Bluetooth at the same time."
+      },
+      "user": {
+        "title": "Add diffuser",
+        "description": "Home Assistant will stay connected to the diffuser, so the Scentiment app can't connect over Bluetooth at the same time.",
+        "data": {
+          "address": "Diffuser"
+        },
+        "data_description": {
+          "address": "Diffusers Home Assistant can hear right now."
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This diffuser is already added.",
+      "already_in_progress": "This diffuser is already being added.",
+      "no_devices_found": "No diffuser found. Turn it on, close the Scentiment app or turn off your phone's Bluetooth, and try again."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "light_switch": {
+        "name": "Light switch"
+      },
+      "pump": {
+        "name": "Pump"
+      },
+      "wifi": {
+        "name": "Wi-Fi"
+      }
+    },
+    "light": {
+      "light": {
+        "name": "Light (experimental)"
+      }
+    },
+    "sensor": {
+      "oil_level": {
+        "name": "Oil level",
+        "state": {
+          "empty": "Empty",
+          "low": "Low",
+          "medium": "Medium",
+          "high": "High"
+        }
+      },
+      "fan_speed": {
+        "name": "Fan speed"
+      },
+      "working_hours": {
+        "name": "Working hours"
+      }
+    }
+  },
+  "exceptions": {
+    "not_connected": {
+      "message": "The diffuser isn't connected. Check that it's on and in Bluetooth range."
+    },
+    "send_failed": {
+      "message": "Couldn't send the command to the diffuser: {error}"
+    }
+  }
+}

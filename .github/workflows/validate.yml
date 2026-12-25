@@ -1,0 +1,41 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  hassfest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: home-assistant/actions/hassfest@master
+
+  hacs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: hacs/action@main
+        with:
+          category: integration
+
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: pip install -r requirements_test.txt
+      # Bluetooth libraries, in the versions this Home Assistant pins.
+      - run: |
+          pip install $(python - <<'EOF'
+          import json, pathlib, homeassistant
+          components = pathlib.Path(homeassistant.__file__).parent / "components"
+          for name in ("bluetooth", "usb"):
+              print(*json.loads((components / name / "manifest.json").read_text())["requirements"])
+          EOF
+          )
+      - run: pytest -q
